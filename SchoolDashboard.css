@@ -1,0 +1,670 @@
+/* ==================== VARIABLES Y RESET ==================== */
+:root {
+  --primary: #0f172a;
+  --secondary: #1e293b;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border: #334155;
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--primary) 0%, #1a2847 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ==================== DASHBOARD ==================== */
+.dashboard {
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-bottom: 2px solid var(--accent);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--accent), #00d9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== CONTAINER ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==================== SELECTOR DE GRADO ==================== */
+.selector-grado {
+  margin-bottom: 3rem;
+}
+
+.selector-grado h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.grados-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.grado-card {
+  background: var(--secondary);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.grado-card:hover {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--secondary), #1a3a4a);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+}
+
+.grado-card.activo {
+  background: linear-gradient(135deg, var(--accent), #00d9ff);
+  border-color: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 15px 30px rgba(6, 182, 212, 0.3);
+}
+
+.grado-nivel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  opacity: 0.7;
+}
+
+.grado-anio {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.grado-grupo {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ==================== CONTENIDO PRINCIPAL ==================== */
+.contenido-principal {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grado-info {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.info-texto h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.total-alumnos {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.controles {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.input-busqueda {
+  background: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 200px;
+  transition: all 0.3s ease;
+}
+
+.input-busqueda:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+.btn-exportar {
+  background: linear-gradient(135deg, var(--accent), #00d9ff);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn-exportar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+}
+
+.btn-exportar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--border);
+  color: var(--text-secondary);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==================== TABLA DE CALIFICACIONES ==================== */
+.tabla-container {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  /* CORREGIDO: Evita desbordamientos en resoluciones pequeñas */
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.tabla-calificaciones {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  /* Asegura una estructura legible al hacer scroll en móvil */
+}
+
+.tabla-calificaciones thead {
+  background: linear-gradient(135deg, var(--primary), #1a3a4a);
+  border-bottom: 2px solid var(--accent);
+}
+
+.tabla-calificaciones th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+.tabla-calificaciones tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.tabla-calificaciones tbody tr:hover {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.1) 0%, transparent 100%);
+}
+
+.tabla-calificaciones td {
+  padding: 1rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.tabla-calificaciones .nombre {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tabla-calificaciones .matricula {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-family: "Courier New", monospace;
+}
+
+.tabla-calificaciones .promedio {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.badge-estado {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.btn-detalle {
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.btn-detalle:hover {
+  background: #00d9ff;
+  transform: scale(1.05);
+}
+
+/* ==================== LOADING ==================== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== ESTADÍSTICAS Y ALERTAS DINÁMICAS ==================== */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stat-box {
+  background: var(--secondary);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.stat-numero {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* CORREGIDO: Mapeo global de estados para coincidir con respuestas de la API */
+.verde,
+.VERDE,
+.bg-verde {
+  border-color: var(--success) !important;
+  color: var(--success) !important;
+}
+
+.badge-estado.verde,
+.badge-estado.VERDE,
+.badge-estado.bg-verde {
+  background-color: var(--success) !important;
+  color: #fff !important;
+}
+
+.amarillo,
+.AMARILLO,
+.bg-amarillo {
+  border-color: var(--warning) !important;
+  color: var(--warning) !important;
+}
+
+.badge-estado.amarillo,
+.badge-estado.AMARILLO,
+.badge-estado.bg-amarillo {
+  background-color: var(--warning) !important;
+  color: #fff !important;
+}
+
+.rojo,
+.ROJO,
+.bg-rojo {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+.badge-estado.rojo,
+.badge-estado.ROJO,
+.badge-estado.bg-rojo {
+  background-color: var(--danger) !important;
+  color: #fff !important;
+}
+
+/* ==================== MODAL DETALLE ALUMNO ==================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--secondary);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-cerrar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--danger);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-cerrar:hover {
+  background: #dc2626;
+  transform: rotate(90deg);
+}
+
+.detalle-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1.5rem;
+}
+
+.detalle-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.detalle-header .matricula {
+  font-family: "Courier New", monospace;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.detalle-header .grado {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.resumen-alumno {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.promedio-box {
+  background: linear-gradient(135deg, var(--primary), #1a3a4a);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.promedio-valor {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.promedio-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estado-box {
+  background: linear-gradient(135deg, var(--primary), #1a3a4a);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+}
+
+.estado-mensaje {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.calificaciones-detalle {
+  margin-bottom: 2rem;
+}
+
+.calificaciones-detalle h3 {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.tabla-materias {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-materias thead {
+  background: var(--primary);
+  border-bottom: 2px solid var(--accent);
+}
+
+.tabla-materias th {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.tabla-materias td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.btn-cerrar-detalle {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), #00d9ff);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.btn-cerrar-detalle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .grados-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .grado-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controles {
+    flex-direction: column;
+  }
+
+  .input-busqueda {
+    min-width: 100%;
+  }
+
+  .tabla-calificaciones {
+    font-size: 0.85rem;
+  }
+
+  .tabla-calificaciones th,
+  .tabla-calificaciones td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .resumen-alumno {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+  }
+}
+
+/* ==================== UTILIDADES ==================== */
+.hidden {
+  display: none !important;
+}
